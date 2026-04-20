@@ -1,0 +1,15 @@
+m = folium.Map(location=[10.773519664967523, 106.67751492483741], zoom_start=13)
+locations = [
+    {"name": "UEH Cơ sở ", "coords": [10.773521926970432, 106.67744951288604], "color": "red"},
+    {"name": "Bệnh viện Nhi Đồng ", "coords": [10.76925913653171, 106.67097308617483], "color": "blue"},
+    {"name": "Công viên Lê Thị Riêng", "coords": [10.7845, 106.6662], "color": "green"},
+    {"name": "Vạn Hạnh Mall", "coords": [10.77108898711973, 106.66981226200063], "color": "orange"},
+    {"name": "Bến xe Buýt Quận 3", "coords": [10.7760, 106.6780], "color": "purple"}
+]
+for loc in locations:
+    folium.Marker(
+        location=loc["coords"],
+        popup=f"Địa điểm: {loc['name']}",
+        icon=folium.Icon(color=loc["color"])
+    ).add_to(m)
+m
