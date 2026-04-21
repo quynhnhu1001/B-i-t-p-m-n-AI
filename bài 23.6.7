@@ -1,0 +1,14 @@
+import osmnx as ox
+import networkx as nx
+
+place_name = "District 3, Ho Chi Minh City, Vietnam"
+graph = ox.graph_from_place(place_name, network_type='drive')
+
+orig_node = ox.distance.nearest_nodes(graph, 106.6749, 10.7801) # Điểm A
+dest_node = ox.distance.nearest_nodes(graph, 106.6925, 10.7795) # Điểm B
+
+
+route = nx.shortest_path(graph, orig_node, dest_node, weight='length')
+
+
+ox.plot_graph_route(graph, route, route_color='r', node_size=0)
