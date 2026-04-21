@@ -1,0 +1,8 @@
+import folium
+Kho_hàng_Tân_Bình = [10.784907940260934, 106.64447686442452]
+m = folium.Map(location=Kho_hàng_Tân_Bình, zoom_start=13)
+folium.Marker(Kho_hàng_Tân_Bình, popup="Kho hàng Tân Bình").add_to(m)
+folium.Circle(Kho_hàng_Tân_Bình, radius=3000, color="blue", fill=True, fill_opacity=0.1).add_to(m)
+folium.Circle(Kho_hàng_Tân_Bình, radius=5000, color="green", fill=True, fill_opacity=0.1).add_to(m)
+folium.Circle(Kho_hàng_Tân_Bình, radius=10000, color="red", fill=True, fill_opacity=0.1).add_to(m)
+m
