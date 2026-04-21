@@ -3,12 +3,6 @@ from folium.plugins import HeatMap
 import numpy as np
 base_lat, base_lon = 10.7801, 106.6749
 data = (np.random.normal(size=(100, 2)) * 0.01) + [base_lat, base_lon]
-
-
 m_heat = folium.Map(location=[base_lat, base_lon], zoom_start=14)
-
-
 HeatMap(data).add_to(m_heat)
-
-
 m_heat
